@@ -1,0 +1,335 @@
+/* =========================
+   Tema Equito News (Neón)
+   Paleta: azul, fucsia, amarillo y negro
+   Solo CSS — reemplaza tu styles.css por este
+   ========================= */
+
+:root{
+  /* Base dark */
+  --black: #0b0b12;         /* negro profundo */
+  --bg:    #0d0f17;         /* fondo principal */
+  --panel: #0f1320;         /* paneles y lienzo */
+  --card:  #12182a;         /* tarjetas */
+  --text:  #e8e9f0;         /* texto base */
+  --muted: #a6accd;         /* texto secundario */
+
+  /* Acentos */
+  --blue:    #2563eb;       /* azul */
+  --fuchsia: #d946ef;       /* fucsia */
+  --yellow:  #ffd60a;       /* amarillo */
+
+  /* Derivados */
+  --accent: linear-gradient(135deg, #2563eb 0%, #d946ef 50%, #ffd60a 100%);
+  --accent-plain: #5b7cfa;
+  --accent-2: #9d4df3;
+  --border: #1e2440;
+  --shadow: 0 18px 40px -18px rgba(0,0,0,.55);
+  --ring: 0 0 0 .2rem rgba(37, 99, 235, .35);
+}
+
+/* Reset básico */
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, "Noto Sans";
+  background: radial-gradient(1200px 800px at 20% -10%, rgba(249, 249, 249, 0.15), transparent 60%),
+              radial-gradient(1000px 700px at 110% 10%, rgba(255, 255, 255, 0.12), transparent 60%),
+              var(--bg);
+  color: var(--text);
+  line-height:1.55;
+}
+
+/* Utilidades */
+.container{ width:min(1100px,92%); margin-inline:auto; }
+.hidden{ display:none !important; }
+.muted{ color:var(--muted); font-size:.92rem; }
+
+/* =========================
+   Header y navegación
+   ========================= */
+.site-header{
+  position:sticky; top:0; z-index:20;
+  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(13,15,23,.85), rgba(13,15,23,.65)) ;
+  border-bottom:1px solid var(--border);
+}
+.header-flex{
+  display:grid;
+  grid-template-columns: 1fr auto auto;
+  align-items:center;
+  gap:1rem;
+  padding:.9rem 0;
+}
+
+.brand{ display:flex; align-items:center; gap:.7rem; text-decoration:none; color:inherit; }
+.logo{ margin:0; font-size:clamp(1.25rem, 2.6vw, 1.9rem); font-weight:800; letter-spacing:.2px; }
+.logo span{
+  background: var(--accent);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter: drop-shadow(0 2px 10px rgba(91,124,250,.25));
+}
+.logo-img{ width:38px; height:38px; object-fit:contain; filter: drop-shadow(0 4px 10px rgba(91,124,250,.25)); }
+
+.nav{ display:flex; gap:.5rem; flex-wrap:wrap; justify-content:center; }
+.nav-btn{
+  border:1px solid var(--border);
+  background: linear-gradient(180deg, #121728, #0f1426);
+  color: var(--text);
+  padding:.5rem .75rem;
+  border-radius:.7rem;
+  cursor:pointer; user-select:none;
+  transition: transform .06s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.nav-btn:hover{
+  transform: translateY(-1px);
+  border-color:#2b3563;
+  box-shadow:0 8px 20px -14px rgba(91,124,250,.6);
+}
+
+/* Estado visual de pestaña activa (controlado por radios) */
+input[type="radio"]{ display:none; }
+#tab-todas:checked   ~ .site-header .nav label[for="tab-todas"],
+#tab-local:checked   ~ .site-header .nav label[for="tab-local"],
+#tab-eventos:checked ~ .site-header .nav label[for="tab-eventos"],
+#tab-deportes:checked~ .site-header .nav label[for="tab-deportes"],
+#tab-cultura:checked ~ .site-header .nav label[for="tab-cultura"]{
+  background: linear-gradient(180deg, #1a2a5a, #16234d);
+  border-color:#31407a;
+  box-shadow: inset 0 0 0 1px rgba(91,124,250,.35), 0 10px 20px -16px rgba(91,124,250,.6);
+}
+
+/* Buscador + acciones */
+.header-actions{ display:flex; gap:.7rem; align-items:center; }
+.search{
+  display:flex; gap:.45rem; align-items:center;
+  padding:.42rem .5rem;
+  border:1px solid var(--border);
+  border-radius:.7rem;
+  background: #0f1426;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+.search:focus-within{ box-shadow: var(--ring); border-color:#2b3563; }
+.search input{
+  width: 230px; border:none; outline:none; padding:.42rem .2rem;
+  background:transparent; color:var(--text); font:inherit;
+}
+.search button{
+  border:1px solid var(--border);
+  background: #12182a;
+  color: var(--text);
+  border-radius:.55rem;
+  padding:.35rem .6rem; cursor:pointer;
+  transition: transform .06s, border-color .2s ease, background .2s ease;
+}
+.search button:hover{ transform: translateY(-1px); border-color:#2b3563; }
+
+/* Botones */
+.btn{
+  display:inline-block; cursor:pointer;
+  border:none; border-radius:.7rem; font-weight:700;
+  padding:.55rem .85rem; color:#0b0b12;
+  background: var(--yellow);
+  transition: transform .08s ease, filter .2s ease, box-shadow .2s ease;
+}
+.btn:hover{ transform: translateY(-1px); filter: brightness(1.02); box-shadow: 0 12px 26px -18px rgba(255,214,10,.6); }
+.btn-primary{
+  color:#fff;
+  background: linear-gradient(135deg, var(--blue), var(--fuchsia));
+  box-shadow: 0 10px 28px -18px rgba(91,124,250,.8), inset 0 -1px 0 rgba(255,255,255,.06);
+}
+.btn-ghost{
+  background: transparent; color: var(--text);
+  border:1px solid var(--border);
+}
+
+/* =========================
+   Layout principal
+   ========================= */
+.grid{
+  display:grid;
+  grid-template-columns: 1fr 310px;
+  gap:1.2rem;
+  padding-block:1.2rem;
+}
+.cards-wrap{ display:grid; gap:.6rem; }
+.cards-toolbar{ display:flex; justify-content:space-between; align-items:center; }
+
+/* =========================
+   Cards
+   ========================= */
+.cards{ display:grid; gap:1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+.card{
+  background: linear-gradient(180deg, rgba(18,24,42, .95), rgba(14,19,33, .98));
+  border:1px solid var(--border);
+  border-radius:1rem;
+  overflow:hidden;
+  box-shadow: var(--shadow);
+  display:flex; flex-direction:column;
+  transform: translateZ(0);              /* habilita GPU para animación suave */
+  transition: transform .18s ease, box-shadow .18s ease, border-color .2s ease;
+}
+.card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 22px 50px -24px rgba(91,124,250,.45);
+  border-color:#2b3563;
+}
+
+.card-media{
+  position:relative; aspect-ratio: 16 / 9; overflow:hidden;
+  background: radial-gradient(ellipse at 20% 10%, rgba(91,124,250,.25), transparent 55%),
+              #0e1325;
+}
+.card-media img{
+  width:100%; height:100%; display:block; object-fit:cover;
+  transition: transform .5s ease;
+}
+.card:hover .card-media img{ transform: scale(1.03); }
+
+.card-body{ padding:1rem; }
+
+/* Badges de categorías (mapeadas a la paleta) */
+.badge{
+  display:inline-block; font-size:.74rem; font-weight:700;
+  padding:.25rem .55rem; border-radius:.6rem; letter-spacing:.25px;
+  backdrop-filter: blur(6px);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.badge-local{    color:#fff; background: linear-gradient(135deg, rgba(37,99,235,.25), rgba(37,99,235,.08)); }
+.badge-eventos{  color:#0b0b12; background: linear-gradient(135deg, rgba(255,214,10,.9), rgba(255,214,10,.6)); }
+.badge-deportes{ color:#fff; background: linear-gradient(135deg, rgba(217,70,239,.35), rgba(217,70,239,.12)); }
+.badge-cultura{  color:#fff; background: linear-gradient(135deg, rgba(91,124,250,.25), rgba(255,214,10,.18)); }
+
+.card h3{ margin:.35rem 0 .45rem; font-size:1.1rem; font-weight:800; letter-spacing:.2px; }
+.card p{ margin:.35rem 0 .65rem; color:var(--muted); }
+
+.meta{
+  display:flex; gap:.6rem; align-items:center; color:var(--muted); font-size:.88rem;
+}
+.meta .dot{ width:6px; height:6px; background:#2a335d; border-radius:50%; display:inline-block; }
+
+.card .btn{ align-self:flex-start; }
+
+/* =========================
+   Sidebar
+   ========================= */
+.sidebar h3{
+  margin:.2rem 0 .7rem; font-size:1rem; font-weight:800;
+  color:#fff; letter-spacing:.3px;
+}
+.list{ list-style:none; margin:0; padding:0; }
+.list li{
+  padding:.45rem 0; color:var(--muted);
+  border-bottom:1px dashed #1b2140;
+}
+.list li:last-child{ border-bottom:none; }
+
+#subscribeForm.card{
+  background: linear-gradient(180deg, rgba(18,24,42, .95), rgba(14,19,33,.98));
+}
+#subscribeForm input[type="email"]{
+  width:100%; border:1px solid var(--border); border-radius:.65rem;
+  padding:.6rem .75rem; background:#0f1426; color:var(--text);
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+#subscribeForm input[type="email"]:focus{ outline:none; border-color:#2b3563; box-shadow: var(--ring); }
+
+/* =========================
+   Footer
+   ========================= */
+.site-footer{
+  margin-top:1rem;
+  border-top:1px solid var(--border);
+  background: linear-gradient(180deg, rgba(13,15,23,.92), rgba(13,15,23,.85));
+}
+.footer-flex{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1rem 0;
+}
+.socials a{
+  display:inline-block; width:2.1rem; height:2.1rem; line-height:2.1rem; text-align:center;
+  border:1px solid var(--border); border-radius:.55rem; text-decoration:none; color:var(--text);
+  margin-left:.45rem; background:#0f1426;
+  transition: transform .08s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.socials a:hover{
+  transform: translateY(-2px);
+  border-color:#2b3563;
+  box-shadow: 0 10px 22px -16px rgba(91,124,250,.5);
+}
+
+/* =========================
+   Filtro por CSS (radios)
+   ========================= */
+#tab-todas:checked   ~ main .cards .card{ display:flex; }
+#tab-local:checked   ~ main .cards .card{ display:none; }
+#tab-local:checked   ~ main .cards .card[data-cat="local"]{ display:flex; }
+#tab-eventos:checked ~ main .cards .card{ display:none; }
+#tab-eventos:checked ~ main .cards .card[data-cat="eventos"]{ display:flex; }
+#tab-deportes:checked~ main .cards .card{ display:none; }
+#tab-deportes:checked~ main .cards .card[data-cat="deportes"]{ display:flex; }
+#tab-cultura:checked ~ main .cards .card{ display:none; }
+#tab-cultura:checked ~ main .cards .card[data-cat="cultura"]{ display:flex; }
+
+/* =========================
+   Modal
+   ========================= */
+.modal.hidden{ display:none; }
+.modal{ position:fixed; inset:0; z-index:50; display:grid; place-items:center; }
+.modal-backdrop{ position:absolute; inset:0; background: rgba(0,0,0,.55); }
+.modal-dialog{
+  position:relative; width:min(640px,92%); background: linear-gradient(180deg, #0f1426, #0e1325);
+  border:1px solid var(--border); border-radius:1rem; box-shadow: var(--shadow);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.modal-header{
+  display:flex; justify-content:space-between; align-items:center;
+  padding: .95rem 1rem; border-bottom:1px solid var(--border);
+  background: radial-gradient(600px 200px at -10% -40%, rgba(37,99,235,.25), transparent 60%),
+              #0f1426;
+}
+.modal-header h2{ margin:0; font-size:1.06rem; font-weight:800; letter-spacing:.3px; }
+.modal-close{ background:transparent; border:1px solid var(--border); color:var(--text);
+  width:2rem; height:2rem; border-radius:.5rem; cursor:pointer; }
+
+.modal-body{ padding: 1rem; display:grid; gap:.9rem; }
+.field{ display:grid; gap:.35rem; }
+.field input[type="email"],
+.field input[type="file"],
+.field textarea{
+  border:1px solid var(--border); border-radius:.65rem; padding:.6rem .75rem;
+  background:#0f1426; color:var(--text);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.field textarea{ resize:vertical; min-height:110px; }
+.field input:focus, .field textarea:focus{ outline:none; border-color:#2b3563; box-shadow: var(--ring); }
+
+.preview{
+  border:1px dashed #22305a; border-radius:.7rem; padding:.6rem; min-height:72px;
+  display:grid; place-items:center; background: #0e1325;
+}
+.preview img{ max-width:100%; height:auto; border-radius:.5rem; }
+
+.modal-footer{
+  display:flex; justify-content:space-between; align-items:center; gap:.6rem;
+  padding-top:.6rem; border-top:1px solid var(--border);
+}
+
+/* =========================
+   Estados de JS
+   ========================= */
+.card[data-hide="true"]{ display:none !important; }
+
+/* =========================
+   Responsivo
+   ========================= */
+@media (max-width:1000px){
+  .grid{ grid-template-columns:1fr; }
+}
+@media (max-width:900px){
+  .header-flex{ grid-template-columns:1fr; gap:.7rem; }
+  .header-actions{ flex-direction:column; align-items:stretch; }
+  .search input{ width:100%; }
+}
